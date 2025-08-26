@@ -1,23 +1,31 @@
-import React from 'react'
+
 import { createSlice } from "@reduxjs/toolkit";
 
 const CrudCounter = createSlice({
-    name: 'crud',
-    initialState: {
-        list: [],
+  name: "crud",
+  initialState: {
+    list: [],
+    editIndex: null,
+  },
+  reducers: {
+    addItem: (state, action) => {
+      state.list.push(action.payload);
     },
-    reducers: {
-        addRecord: (state, action) => {
-            state.list.push(action.payload);
-        },
-        updateRecord: (state, action) => {
-            const { index, newData } = action.payload;
-            state.list[index] = newData;
-        },
-        deleteRecord: (state, action) => {
-            state.list.splice(action.payload, 1);
-        },
+    deleteItem: (state, action) => {
+      state.list = state.list.filter((_, i) => i !== action.payload);
     },
+    setEditIndex: (state, action) => {
+      state.editIndex = action.payload;
+    },
+    updateItem: (state, action) => {
+      const { index, newData } = action.payload;
+      if (state.list[index]) {
+        state.list[index] = newData;
+      }
+      state.editIndex = null;
+    },
+  },
 });
-export const {addRecord, updateRecord, deleteRecord } = CrudCounter.actions
-export default CrudCounter.reducer
+
+export const { addItem, deleteItem, setEditIndex, updateItem } = CrudCounter.actions;
+export default CrudCounter.reducer;
